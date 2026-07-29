@@ -17,12 +17,60 @@
 <style>
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
-  body{ margin:0; background:#F3EFE8; font-family:'Barlow',sans-serif; color:#1a1a1d; }
+  body{ margin:0; background:#F3EFE8; font-family:'Barlow',sans-serif; color:#1a1a1d; overflow-x:hidden; }
   a{ color:#E01823; text-decoration:none; }
   a:hover{ color:#F7941D; }
   ::selection{ background:#F7941D; color:#121316; }
   @keyframes lbin{ from{ opacity:0; transform:scale(.96); } to{ opacity:1; transform:scale(1); } }
   @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(calc(-50% - 6px)); } }
+
+  /* ============ MOBILE NAV ============ */
+  .nav-toggle-input{ display:none; }
+  .nav-toggle-label{ display:none; width:40px; height:40px; align-items:center; justify-content:center; cursor:pointer; border-radius:4px; flex-shrink:0; }
+  .nav-toggle-label:active{ background:#F3EFE8; }
+  @media (max-width:860px){
+    .nav-toggle-label{ display:flex; }
+    .site-nav{
+      display:none !important;
+      position:absolute;
+      top:calc(100% + 10px);
+      left:0; right:0;
+      flex-direction:column !important;
+      align-items:stretch !important;
+      gap:2px !important;
+      background:#fff;
+      border:1px solid #e5e0d6;
+      border-radius:10px;
+      padding:10px !important;
+      box-shadow:0 20px 40px rgba(0,0,0,.18);
+    }
+    .nav-toggle-input:checked ~ .site-nav{ display:flex !important; }
+    .site-nav a{
+      width:100%;
+      text-align:left !important;
+      padding:14px 12px !important;
+      margin:0 !important;
+      border-radius:6px !important;
+    }
+    .site-nav a[href^="tel:"]{
+      margin-top:8px !important;
+      text-align:center !important;
+      justify-content:center;
+    }
+  }
+
+  /* ============ RESPONSIVE GRIDS ============ */
+  @media (max-width:900px){
+    .svc-row{ grid-template-columns:1fr !important; }
+    .svc-row > div:last-child{ padding:26px 22px !important; }
+    .inst-band{ grid-template-columns:1fr !important; padding:28px !important; }
+    .about-grid{ grid-template-columns:1fr !important; gap:32px !important; }
+    .contact-grid{ grid-template-columns:1fr !important; gap:32px !important; }
+    .footer-grid{ grid-template-columns:1fr !important; gap:32px !important; text-align:left; }
+  }
+  @media (max-width:520px){
+    .form-row{ grid-template-columns:1fr !important; }
+  }
 </style>
 </helmet>
 <div style="min-height:100vh; display:flex; flex-direction:column;">
@@ -35,12 +83,16 @@
   <!-- ============ HEADER ============ -->
   <header style="position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid #e5e0d6;">
     <div style="height:5px; background:linear-gradient(90deg,#F7941D,#E01823);"></div>
-    <div style="width:min(1200px,94vw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 0;">
+    <div style="position:relative; width:min(1200px,94vw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 0;">
       <a href="#" onClick="{{ navLogo }}" style="display:flex; align-items:center; gap:12px;">
         <img src="assets/ramhead.png" alt="RAM Autosound" style="height:46px; width:auto;">
         <span style="font-family:'Anton',sans-serif; font-size:24px; letter-spacing:.01em; text-transform:uppercase; color:#101114; line-height:.9;">RAM<br><span style="font-size:12px; letter-spacing:.22em; color:#E01823;">AUTOSOUND &amp; SECURITY</span></span>
       </a>
-      <nav style="display:flex; align-items:center; gap:6px;">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18M3 12h18M3 18h18" stroke="#101114" stroke-width="2" stroke-linecap="round"></path></svg>
+      </label>
+      <nav class="site-nav" style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:6px;">
         <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
           <a href="#" onClick="{{ n.onClick }}" style="{{ n.style }}">{{ n.label }}</a>
         </sc-for>
@@ -172,7 +224,7 @@
       <div style="width:min(1200px,94vw); margin:0 auto; padding:64px 0;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
-            <div style="display:grid; grid-template-columns:minmax(260px,1fr) 1.4fr; gap:0; border:1px solid #ece7dd; border-radius:10px; overflow:hidden; background:#fff;">
+            <div class="svc-row" style="display:grid; grid-template-columns:minmax(260px,1fr) 1.4fr; gap:0; border:1px solid #ece7dd; border-radius:10px; overflow:hidden; background:#fff;">
               <div style="position:relative; min-height:260px; background:#ddd;">
                 <img src="{{ s.img }}" alt="{{ s.name }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
               </div>
@@ -191,7 +243,7 @@
           </sc-for>
         </div>
         <!-- Institutional -->
-        <div style="margin-top:48px; background:#101114; color:#fff; border-radius:10px; padding:44px; display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center;">
+        <div class="inst-band" style="margin-top:48px; background:#101114; color:#fff; border-radius:10px; padding:44px; display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center;">
           <div>
             <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.24em; text-transform:uppercase; font-size:13px; color:#F7941D;">Fleet &amp; institutional</div>
             <h3 style="font-family:'Anton',sans-serif; font-size:clamp(28px,3.4vw,42px); text-transform:uppercase; line-height:1; margin:10px 0 0;">Fire, police, schools &amp; city fleets</h3>
@@ -249,7 +301,7 @@
         </div>
       </div>
       <div style="width:min(1200px,94vw); margin:0 auto; padding:64px 0;">
-        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:56px;">
+        <div class="about-grid" style="display:grid; grid-template-columns:1.3fr 1fr; gap:56px;">
           <div>
             <p style="font-size:21px; line-height:1.65; color:#33353a; margin:0 0 22px;">RAM Autosound &amp; Security is a family-run, faith-driven shop in Palestine, Texas, owned and run by Robert Moser. What started with car stereos back in 1994 has grown into a full custom vehicle shop.</p>
             <p style="font-size:19px; line-height:1.65; color:#40434a; margin:0 0 22px;">Today we do 12-volt audio, full-color vehicle wraps, precision window tint, security systems and the signs &amp; banners that put local businesses on the map. Everything happens under one roof, so the quality stays consistent from the first quote to the final reveal.</p>
@@ -294,7 +346,7 @@
         </div>
       </div>
       <div style="width:min(1200px,94vw); margin:0 auto; padding:56px 0 72px;">
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:44px;">
+        <div class="contact-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:44px;">
           <!-- Left: contact info -->
           <div>
             <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;">
@@ -337,7 +389,7 @@
               <form onSubmit="{{ onSubmit }}" style="border:1px solid #ece7dd; border-radius:10px; padding:32px; background:#fff;">
                 <div style="font-family:'Anton',sans-serif; font-size:28px; text-transform:uppercase; margin-bottom:6px;">Request a quote</div>
                 <div style="font-size:15px; color:#6c6f76; margin-bottom:22px;">No obligation — just tell us what you need.</div>
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div class="form-row" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
                   <label style="display:block;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Name</span><input required name="name" style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif;"></label>
                   <label style="display:block;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Phone</span><input required name="phone" style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif;"></label>
                 </div>
@@ -384,7 +436,7 @@
   <!-- ============ FOOTER ============ -->
   <footer style="background:#101114; color:#fff;">
     <div style="height:5px; background:linear-gradient(90deg,#E01823,#F7941D);"></div>
-    <div style="width:min(1200px,94vw); margin:0 auto; padding:56px 0 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;">
+    <div class="footer-grid" style="width:min(1200px,94vw); margin:0 auto; padding:56px 0 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;">
       <div>
         <div style="display:flex; align-items:center; gap:12px;">
           <img src="assets/ramhead-white.png" alt="" style="height:52px;">
@@ -401,7 +453,7 @@
       <div>
         <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:13px; color:#F7941D; margin-bottom:14px;">Visit</div>
         <div style="font-size:15px; color:#c7ccd2; line-height:1.7;">3301 W Oak St<br>Palestine, TX 75801<br><a href="tel:+19037238714" style="color:#fff;">(903) 723-8714</a><br><a href="mailto:support@ramjams.com" style="color:#fff;">support@ramjams.com</a></div>
-        <div style="display:flex; gap:12px; margin-top:16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
           <a href="https://www.instagram.com/ramautosound/" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#101114; background:#fff; padding:8px 14px; border-radius:3px;">Instagram</a>
           <a href="https://www.facebook.com/RAMJAMS/" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#fff; border:1px solid #3c3f45; padding:8px 14px; border-radius:3px;">Facebook</a>
           <a href="https://www.tiktok.com/@ramautosound" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#fff; border:1px solid #3c3f45; padding:8px 14px; border-radius:3px;">TikTok</a>
@@ -583,6 +635,18 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+  document.addEventListener('click', function(e){
+    var cb = document.getElementById('nav-toggle');
+    if(!cb || !cb.checked) return;
+    if(e.target === cb || e.target.closest('.nav-toggle-label')) return;
+    if(e.target.closest('.site-nav')){
+      if(e.target.closest('.site-nav a')) cb.checked = false;
+      return;
+    }
+    cb.checked = false;
+  });
 </script>
 </body>
 </html>
