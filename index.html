@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#101114"/><text x="60" y="55" font-family="Arial" font-size="30" font-weight="900" fill="#F7941D" text-anchor="middle">RAM</text><rect x="30" y="70" width="60" height="6" fill="#E01823"/></svg>
+</template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:#F3EFE8; font-family:'Barlow',sans-serif; color:#1a1a1d; }
+  a{ color:#E01823; text-decoration:none; }
+  a:hover{ color:#F7941D; }
+  ::selection{ background:#F7941D; color:#121316; }
+  @keyframes lbin{ from{ opacity:0; transform:scale(.96); } to{ opacity:1; transform:scale(1); } }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(calc(-50% - 6px)); } }
+</style>
+</helmet>
+<div style="min-height:100vh; display:flex; flex-direction:column;">
+
+  <!-- ============ FLOATING WHATSAPP ============ -->
+  <a href="https://wa.me/19037238714" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="position:fixed; right:22px; bottom:22px; z-index:60; width:60px; height:60px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(0,0,0,.35); transition:transform .2s;" style-hover="transform:scale(1.08);">
+    <svg viewBox="0 0 32 32" width="32" height="32" fill="#fff"><path d="M16.001 3C9.096 3 3.5 8.596 3.5 15.5c0 2.31.63 4.474 1.727 6.33L3 29l7.36-2.18a12.44 12.44 0 0 0 5.64 1.42h.001c6.905 0 12.5-5.596 12.5-12.5S22.906 3 16.001 3zm0 22.7h-.001a10.2 10.2 0 0 1-5.2-1.43l-.373-.222-4.367 1.293 1.317-4.26-.243-.39A10.16 10.16 0 0 1 5.7 15.5c0-5.68 4.62-10.3 10.301-10.3 5.68 0 10.3 4.62 10.3 10.3 0 5.68-4.62 10.2-10.3 10.2zm5.646-7.66c-.31-.156-1.833-.905-2.117-1.009-.284-.104-.49-.156-.697.156-.207.31-.8 1.009-.981 1.216-.181.207-.362.233-.671.078-.31-.156-1.309-.483-2.494-1.54-.922-.822-1.545-1.838-1.727-2.148-.181-.31-.02-.478.137-.633.14-.14.31-.363.465-.544.155-.181.207-.31.31-.518.104-.207.052-.388-.026-.544-.078-.156-.697-1.68-.955-2.301-.252-.605-.508-.524-.697-.534-.181-.008-.388-.01-.595-.01-.207 0-.544.078-.828.388-.284.31-1.084 1.06-1.084 2.585 0 1.526 1.11 3 1.264 3.208.155.207 2.185 3.337 5.293 4.68.74.32 1.318.512 1.768.655.743.236 1.418.203 1.953.123.596-.089 1.833-.75 2.091-1.474.259-.725.259-1.346.181-1.474-.078-.128-.284-.207-.594-.362z"></path></svg>
+  </a>
+
+  <!-- ============ HEADER ============ -->
+  <header style="position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid #e5e0d6;">
+    <div style="height:5px; background:linear-gradient(90deg,#F7941D,#E01823);"></div>
+    <div style="width:min(1200px,94vw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:12px 0;">
+      <a href="#" onClick="{{ navLogo }}" style="display:flex; align-items:center; gap:12px;">
+        <img src="assets/ramhead.png" alt="RAM Autosound" style="height:46px; width:auto;">
+        <span style="font-family:'Anton',sans-serif; font-size:24px; letter-spacing:.01em; text-transform:uppercase; color:#101114; line-height:.9;">RAM<br><span style="font-size:12px; letter-spacing:.22em; color:#E01823;">AUTOSOUND &amp; SECURITY</span></span>
+      </a>
+      <nav style="display:flex; align-items:center; gap:6px;">
+        <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
+          <a href="#" onClick="{{ n.onClick }}" style="{{ n.style }}">{{ n.label }}</a>
+        </sc-for>
+        <a href="tel:+19037238714" style="margin-left:14px; display:inline-flex; align-items:center; gap:8px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:15px; color:#fff; background:#E01823; padding:11px 20px; border-radius:3px;">Call (903) 723-8714</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="flex:1;">
+
+    <!-- ============ HOME ============ -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <!-- HERO -->
+      <div style="position:relative; background:#101114; color:#fff; overflow:hidden;">
+        <img src="assets/hero-collage.jpg" alt="Completed RAM Autosound work" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1;">
+        <div style="position:absolute; inset:0; background:linear-gradient(100deg,#0c0d10 30%, rgba(12,13,16,.82) 50%, rgba(12,13,16,.42) 74%, rgba(12,13,16,.12));"></div>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(12,13,16,.55), transparent 34%); box-shadow:inset 0 0 180px rgba(0,0,0,.55);"></div>
+        <div style="position:relative; width:min(1200px,94vw); margin:0 auto; padding:96px 0 104px; max-width:100%;">
+          <div style="max-width:720px;">
+            <div style="display:inline-flex; align-items:center; gap:10px; font-family:'Oswald',sans-serif; font-weight:500; letter-spacing:.24em; text-transform:uppercase; font-size:13px; color:#F7941D; margin-bottom:22px;"><span style="width:26px; height:2px; background:#F7941D;"></span>Palestine, Texas &middot; Since 1994</div>
+            <h1 style="font-family:'Anton',sans-serif; font-size:clamp(48px,7vw,96px); line-height:.9; margin:0; text-transform:uppercase;">Your ride,<br>done <span style="color:#F7941D;">right.</span></h1>
+            <p style="font-size:21px; line-height:1.55; color:#c7ccd2; margin:26px 0 0; max-width:560px;">Car audio, custom vehicle wraps, window tint, security and signs — a family-run shop East Texas has trusted for 30+ years.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:36px;">
+              <a href="#" onClick="{{ goContact }}" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:16px; color:#101114; background:#F7941D; padding:15px 28px; border-radius:3px;">Get a free quote</a>
+              <a href="#" onClick="{{ goGallery }}" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:16px; color:#fff; border:1.5px solid #3c3f45; padding:15px 28px; border-radius:3px;">See our work</a>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:28px; margin-top:44px; font-family:'Oswald',sans-serif;">
+              <div><span style="font-size:15px; color:#F7941D;">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="color:#c7ccd2; font-size:14px; letter-spacing:.04em;">4.2 on Google &middot; 96% recommend on Facebook</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICE CARDS -->
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:80px 0 20px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:36px;">
+          <div>
+            <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#E01823;">What we do</div>
+            <h2 style="font-family:'Anton',sans-serif; font-size:clamp(34px,4.6vw,56px); line-height:.98; margin:10px 0 0; text-transform:uppercase;">Six things, done clean</h2>
+          </div>
+          <a href="#" onClick="{{ goServices }}" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:15px; color:#E01823;">All services &rarr;</a>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px;">
+          <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+            <div onClick="{{ s.onClick }}" style="cursor:pointer; position:relative; border-radius:6px; overflow:hidden; min-height:240px; background:#101114; box-shadow:0 12px 30px rgba(0,0,0,.12);">
+              <img src="{{ s.img }}" alt="{{ s.name }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.62;">
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(16,17,20,.92) 8%, rgba(16,17,20,.25) 62%, rgba(16,17,20,.4));"></div>
+              <div style="position:absolute; left:22px; right:22px; bottom:20px; color:#fff;">
+                <div style="width:34px; height:3px; background:#F7941D; margin-bottom:12px;"></div>
+                <div style="font-family:'Anton',sans-serif; font-size:26px; text-transform:uppercase; line-height:1;">{{ s.name }}</div>
+                <div style="font-size:15px; color:#c7ccd2; margin-top:8px; line-height:1.45;">{{ s.blurb }}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- TRUST STRIP -->
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:56px 0;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:24px; background:#101114; border-radius:8px; padding:44px; color:#fff;">
+          <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#F7941D; line-height:1;">30+</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#9aa1aa; margin-top:6px;">Years serving East Texas</div></div>
+          <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#E01823; line-height:1;">4.2&#9733;</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#9aa1aa; margin-top:6px;">Google rating, 65 reviews</div></div>
+          <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#fff; line-height:1;">100s</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#9aa1aa; margin-top:6px;">Wraps &amp; installs delivered</div></div>
+          <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#F7941D; line-height:1;">1</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#9aa1aa; margin-top:6px;">Local family you trust</div></div>
+        </div>
+      </div>
+
+      <!-- FEATURED WORK -->
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:20px 0 56px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+          <h2 style="font-family:'Anton',sans-serif; font-size:clamp(30px,4.2vw,50px); line-height:1; margin:0; text-transform:uppercase;">Fresh off the bay</h2>
+          <a href="#" onClick="{{ goGallery }}" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:15px; color:#E01823;">Full gallery &rarr;</a>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+          <sc-for list="{{ featured }}" as="p" hint-placeholder-count="6">
+            <div onClick="{{ p.onOpen }}" style="cursor:pointer; position:relative; aspect-ratio:1/1; border-radius:6px; overflow:hidden; background:#ddd;">
+              <img src="{{ p.src }}" alt="{{ p.title }}" style="width:100%; height:100%; object-fit:cover; transition:transform .4s;" style-hover="transform:scale(1.06);">
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- REVIEWS -->
+      <div style="background:#fff; border-top:1px solid #e5e0d6; border-bottom:1px solid #e5e0d6;">
+        <div style="width:min(1200px,94vw); margin:0 auto; padding:72px 0;">
+          <div style="text-align:center; margin-bottom:40px;">
+            <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#E01823;">Straight from the customers</div>
+            <h2 style="font-family:'Anton',sans-serif; font-size:clamp(30px,4.2vw,50px); line-height:1; margin:10px 0 0; text-transform:uppercase;">What East Texas says</h2>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px;">
+            <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+              <div style="border:1px solid #ece7dd; border-radius:8px; padding:28px; background:#F3EFE8;">
+                <div style="color:#F7941D; font-size:16px; letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p style="font-size:18px; line-height:1.55; color:#33353a; margin:14px 0 18px;">&ldquo;{{ r.text }}&rdquo;</p>
+                <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.1em; font-size:13px; color:#6c6f76;">{{ r.who }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA BAND -->
+      <div style="position:relative; background:linear-gradient(90deg,#E01823,#F7941D); color:#fff;">
+        <div style="width:min(1200px,94vw); margin:0 auto; padding:60px 0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;">
+          <div>
+            <div style="font-family:'Anton',sans-serif; font-size:clamp(30px,4vw,46px); text-transform:uppercase; line-height:1;">Ready to build something?</div>
+            <div style="font-size:18px; margin-top:8px; opacity:.95;">Stop by the shop or send us the details — we&rsquo;ll get you a quote.</div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="tel:+19037238714" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:16px; color:#E01823; background:#fff; padding:15px 26px; border-radius:3px;">Call now</a>
+            <a href="#" onClick="{{ goContact }}" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:16px; color:#fff; border:1.5px solid rgba(255,255,255,.7); padding:15px 26px; border-radius:3px;">Request a quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ============ SERVICES ============ -->
+    <sc-if value="{{ isServices }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="background:#101114; color:#fff;">
+        <div style="width:min(1200px,94vw); margin:0 auto; padding:72px 0 60px;">
+          <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#F7941D;">Services</div>
+          <h1 style="font-family:'Anton',sans-serif; font-size:clamp(40px,6vw,76px); line-height:.92; margin:12px 0 0; text-transform:uppercase;">One shop,<br>the whole build</h1>
+          <p style="font-size:20px; color:#c7ccd2; max-width:640px; margin:22px 0 0; line-height:1.55;">From a single speaker to a full fleet wrap, our 12-volt techs and graphics team handle it in-house here in Palestine.</p>
+        </div>
+      </div>
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:64px 0;">
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+            <div style="display:grid; grid-template-columns:minmax(260px,1fr) 1.4fr; gap:0; border:1px solid #ece7dd; border-radius:10px; overflow:hidden; background:#fff;">
+              <div style="position:relative; min-height:260px; background:#ddd;">
+                <img src="{{ s.img }}" alt="{{ s.name }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;">
+              </div>
+              <div style="padding:38px 40px;">
+                <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:12px; color:#E01823;">{{ s.tag }}</div>
+                <h3 style="font-family:'Anton',sans-serif; font-size:38px; text-transform:uppercase; line-height:1; margin:8px 0 0;">{{ s.name }}</h3>
+                <p style="font-size:17px; line-height:1.6; color:#40434a; margin:16px 0 18px;">{{ s.long }}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;">
+                  <sc-for list="{{ s.points }}" as="pt" hint-placeholder-count="3">
+                    <span style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:13px; color:#101114; background:#F3EFE8; border:1px solid #e5e0d6; padding:7px 13px; border-radius:2px;">{{ pt }}</span>
+                  </sc-for>
+                </div>
+                <a href="#" onClick="{{ goContact }}" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:15px; color:#fff; background:#E01823; padding:12px 22px; border-radius:3px; display:inline-block;">Quote this &rarr;</a>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <!-- Institutional -->
+        <div style="margin-top:48px; background:#101114; color:#fff; border-radius:10px; padding:44px; display:grid; grid-template-columns:1.2fr 1fr; gap:36px; align-items:center;">
+          <div>
+            <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.24em; text-transform:uppercase; font-size:13px; color:#F7941D;">Fleet &amp; institutional</div>
+            <h3 style="font-family:'Anton',sans-serif; font-size:clamp(28px,3.4vw,42px); text-transform:uppercase; line-height:1; margin:10px 0 0;">Fire, police, schools &amp; city fleets</h3>
+            <p style="font-size:17px; line-height:1.6; color:#c7ccd2; margin:16px 0 0;">Reflective ambulance and cruiser graphics, unit numbering, decals and full fleet wraps — spec&rsquo;d to your standards and turned around on a schedule that keeps vehicles in service.</p>
+            <a href="#" onClick="{{ goContact }}" style="display:inline-block; margin-top:22px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:15px; color:#101114; background:#F7941D; padding:13px 24px; border-radius:3px;">Talk to us about a fleet</a>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <img src="jobs/j00.jpg" alt="" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px;">
+            <img src="jobs/j79.jpg" alt="" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px;">
+            <img src="jobs/j01.jpg" alt="" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px;">
+            <img src="jobs/j21.jpg" alt="" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:6px;">
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ============ GALLERY ============ -->
+    <sc-if value="{{ isGallery }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="background:#101114; color:#fff;">
+        <div style="width:min(1200px,94vw); margin:0 auto; padding:64px 0 52px;">
+          <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#F7941D;">Selected work</div>
+          <h1 style="font-family:'Anton',sans-serif; font-size:clamp(40px,6vw,76px); line-height:.92; margin:12px 0 0; text-transform:uppercase;">The gallery</h1>
+          <p style="font-size:19px; color:#c7ccd2; max-width:620px; margin:20px 0 0; line-height:1.5;">Real trucks, boats, storefronts and installs from around East Texas. Tap any photo to enlarge.</p>
+        </div>
+      </div>
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:36px 0 72px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px;">
+          <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+            <button onClick="{{ f.onClick }}" style="{{ f.style }}">{{ f.label }}</button>
+          </sc-for>
+        </div>
+        <div style="columns:4 240px; column-gap:12px;">
+          <sc-for list="{{ galleryPhotos }}" as="p" hint-placeholder-count="18">
+            <div onClick="{{ p.onOpen }}" style="cursor:pointer; break-inside:avoid; margin-bottom:12px; position:relative; border-radius:6px; overflow:hidden; background:#ddd;">
+              <img src="{{ p.src }}" alt="{{ p.title }}" style="width:100%; display:block;">
+              <div style="position:absolute; left:0; right:0; bottom:0; padding:22px 12px 10px; background:linear-gradient(transparent,rgba(0,0,0,.75)); color:#fff; font-family:'Barlow Semi Condensed',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.05em; font-size:13px; opacity:0; transition:opacity .25s;" style-hover="opacity:1;">{{ p.title }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ============ ABOUT ============ -->
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="position:relative; background:#101114; color:#fff; overflow:hidden;">
+        <img src="jobs/j82.jpg" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.25;">
+        <div style="position:absolute; inset:0; background:linear-gradient(100deg,#101114 40%, rgba(16,17,20,.5));"></div>
+        <div style="position:relative; width:min(1200px,94vw); margin:0 auto; padding:78px 0 64px;">
+          <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#F7941D;">Our story</div>
+          <h1 style="font-family:'Anton',sans-serif; font-size:clamp(40px,6vw,76px); line-height:.92; margin:12px 0 0; text-transform:uppercase; max-width:760px;">A family shop with a 30-year reputation</h1>
+        </div>
+      </div>
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:64px 0;">
+        <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:56px;">
+          <div>
+            <p style="font-size:21px; line-height:1.65; color:#33353a; margin:0 0 22px;">RAM Autosound &amp; Security is a family-run, faith-driven shop in Palestine, Texas, owned and run by Robert Moser. What started with car stereos back in 1994 has grown into a full custom vehicle shop.</p>
+            <p style="font-size:19px; line-height:1.65; color:#40434a; margin:0 0 22px;">Today we do 12-volt audio, full-color vehicle wraps, precision window tint, security systems and the signs &amp; banners that put local businesses on the map. Everything happens under one roof, so the quality stays consistent from the first quote to the final reveal.</p>
+            <p style="font-size:19px; line-height:1.65; color:#40434a; margin:0;">We&rsquo;re committed to a stress-free experience for every customer — whether you&rsquo;re dropping off a daily driver or a whole city fleet. Don&rsquo;t have a logo yet? Stop by and let us help you build one.</p>
+            <div style="display:flex; gap:40px; margin-top:38px; flex-wrap:wrap;">
+              <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#E01823; line-height:1;">1994</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#6c6f76; margin-top:6px;">Year we opened</div></div>
+              <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#F7941D; line-height:1;">6</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#6c6f76; margin-top:6px;">Service lines</div></div>
+              <div><div style="font-family:'Anton',sans-serif; font-size:52px; color:#101114; line-height:1;">100%</div><div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:#6c6f76; margin-top:6px;">In-house work</div></div>
+            </div>
+          </div>
+          <div>
+            <div style="background:#F3EFE8; border:1px solid #ece7dd; border-radius:10px; padding:30px;">
+              <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.18em; text-transform:uppercase; font-size:13px; color:#E01823; margin-bottom:16px;">Why folks choose us</div>
+              <sc-for list="{{ values }}" as="v" hint-placeholder-count="5">
+                <div style="display:flex; gap:12px; padding:12px 0; border-bottom:1px solid #e5e0d6;">
+                  <span style="color:#F7941D; font-weight:800; font-size:18px;">&#10003;</span>
+                  <span style="font-size:16px; line-height:1.45; color:#33353a;">{{ v }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:44px;">
+          <img src="jobs/j46.jpg" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:6px;" alt="">
+          <img src="jobs/j57.jpg" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:6px;" alt="">
+          <img src="jobs/j74.jpg" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:6px;" alt="">
+          <img src="jobs/j54.jpg" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:6px;" alt="">
+          <img src="jobs/j65.jpg" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:6px;" alt="">
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- ============ CONTACT ============ -->
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ true }}">
+    <section>
+      <div style="background:#101114; color:#fff;">
+        <div style="width:min(1200px,94vw); margin:0 auto; padding:64px 0 52px;">
+          <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#F7941D;">Get in touch</div>
+          <h1 style="font-family:'Anton',sans-serif; font-size:clamp(40px,6vw,76px); line-height:.92; margin:12px 0 0; text-transform:uppercase;">Let&rsquo;s talk shop</h1>
+          <p style="font-size:19px; color:#c7ccd2; max-width:600px; margin:20px 0 0; line-height:1.5;">Call, text, or send the form. Tell us the vehicle and what you&rsquo;re after — we&rsquo;ll follow up with a quote.</p>
+        </div>
+      </div>
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:56px 0 72px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:44px;">
+          <!-- Left: contact info -->
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;">
+              <a href="tel:+19037238714" style="flex:1; min-width:160px; text-align:center; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:16px; color:#fff; background:#E01823; padding:16px; border-radius:4px;">&#128222; Call us</a>
+              <a href="sms:+19037238714" style="flex:1; min-width:160px; text-align:center; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:16px; color:#101114; background:#F7941D; padding:16px; border-radius:4px;">&#128172; Text us</a>
+            </div>
+            <div style="border:1px solid #ece7dd; border-radius:10px; overflow:hidden;">
+              <sc-for list="{{ contactRows }}" as="c" hint-placeholder-count="4">
+                <div style="display:flex; gap:16px; padding:18px 22px; border-bottom:1px solid #ece7dd;">
+                  <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.1em; font-size:12px; color:#E01823; width:96px; flex-shrink:0; padding-top:2px;">{{ c.k }}</div>
+                  <div style="font-size:16px; color:#26282d; line-height:1.5;">{{ c.v }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <!-- Hours -->
+            <div style="margin-top:22px; border:1px solid #ece7dd; border-radius:10px; padding:22px 24px; background:#F3EFE8;">
+              <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.16em; text-transform:uppercase; font-size:13px; color:#101114; margin-bottom:12px;">Hours</div>
+              <sc-for list="{{ hours }}" as="h" hint-placeholder-count="4">
+                <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #e5e0d6; font-size:15px;">
+                  <span style="font-family:'Oswald',sans-serif; letter-spacing:.03em; color:#33353a;">{{ h.d }}</span>
+                  <span style="color:{{ h.color }}; font-weight:600;">{{ h.t }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <!-- Map -->
+            <div style="margin-top:22px; border:1px solid #ece7dd; border-radius:10px; overflow:hidden;">
+              <iframe title="Map to RAM Autosound" src="https://maps.google.com/maps?q=3301%20W%20Oak%20St%2C%20Palestine%2C%20TX%2075801&t=&z=14&ie=UTF8&iwloc=&output=embed" style="width:100%; height:260px; border:0; display:block;"></iframe>
+            </div>
+          </div>
+          <!-- Right: form -->
+          <div>
+            <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid #ece7dd; border-radius:10px; padding:48px 40px; background:#F3EFE8; text-align:center;">
+                <div style="font-size:52px;">&#127881;</div>
+                <h3 style="font-family:'Anton',sans-serif; font-size:34px; text-transform:uppercase; margin:14px 0 8px;">Thanks — we&rsquo;ve got it</h3>
+                <p style="font-size:17px; color:#40434a; line-height:1.55; margin:0;">We&rsquo;ll reach out shortly. Need it fast? Call us at <b>(903) 723-8714</b>.</p>
+              </div>
+            </sc-if>
+            <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+              <form onSubmit="{{ onSubmit }}" style="border:1px solid #ece7dd; border-radius:10px; padding:32px; background:#fff;">
+                <div style="font-family:'Anton',sans-serif; font-size:28px; text-transform:uppercase; margin-bottom:6px;">Request a quote</div>
+                <div style="font-size:15px; color:#6c6f76; margin-bottom:22px;">No obligation — just tell us what you need.</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                  <label style="display:block;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Name</span><input required name="name" style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif;"></label>
+                  <label style="display:block;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Phone</span><input required name="phone" style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif;"></label>
+                </div>
+                <label style="display:block; margin-top:14px;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Vehicle</span><input name="vehicle" placeholder="Year / make / model" style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif;"></label>
+                <label style="display:block; margin-top:14px;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Service</span>
+                  <select name="service" style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif; background:#fff;">
+                    <option>Car Audio</option><option>Vehicle Wrap</option><option>Window Tint</option><option>Signs &amp; Banners</option><option>Security System</option><option>Lighting</option><option>Not sure yet</option>
+                  </select>
+                </label>
+                <label style="display:block; margin-top:14px;"><span style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.08em; font-size:12px; color:#6c6f76;">Details</span><textarea name="details" rows="4" placeholder="Tell us what you have in mind..." style="width:100%; margin-top:6px; padding:12px 14px; border:1px solid #d8d2c6; border-radius:5px; font-size:16px; font-family:'Barlow',sans-serif; resize:vertical;"></textarea></label>
+                <button type="submit" style="width:100%; margin-top:20px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:17px; color:#fff; background:#E01823; border:0; padding:16px; border-radius:5px; cursor:pointer;">Send my request</button>
+              </form>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+  </main>
+
+  <!-- ============ INSTAGRAM STRIP ============ -->
+  <div style="background:#fff; border-top:1px solid #e5e0d6;">
+    <div style="width:min(1200px,94vw); margin:0 auto; padding:40px 0;">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.14em; text-transform:uppercase; font-size:15px; color:#101114;">Follow the builds <span style="color:#E01823;">@ramautosound</span></div>
+        <a href="https://www.instagram.com/ramautosound/" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:14px; color:#E01823;">Open Instagram &rarr;</a>
+      </div>
+      <div style="position:relative; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);">
+        <div style="display:flex; gap:12px; width:max-content; animation:marquee 48s linear infinite; will-change:transform;" style-hover="animation-play-state:paused;">
+          <sc-for list="{{ instaLoop }}" as="ig" hint-placeholder-count="12">
+            <a href="https://www.instagram.com/ramautosound/" target="_blank" rel="noopener" style="position:relative; flex:0 0 210px; height:210px; border-radius:8px; overflow:hidden; background:#ddd; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; box-shadow:0 6px 18px rgba(0,0,0,.10);" style-hover="transform:scale(1.07); box-shadow:0 20px 40px rgba(224,24,35,.28); z-index:2;">
+              <img src="{{ ig.src }}" alt="" style="width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease;" style-hover="transform:scale(1.12);">
+              <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(12,13,16,.82), transparent 55%); display:flex; align-items:flex-end; padding:14px; opacity:0; transition:opacity .3s;" style-hover="opacity:1;">
+                <span style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:13px; color:#fff; display:inline-flex; align-items:center; gap:7px;"><span style="width:20px; height:20px; border:2px solid #F7941D; border-radius:6px; display:inline-block;"></span>View on Instagram</span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="background:#101114; color:#fff;">
+    <div style="height:5px; background:linear-gradient(90deg,#E01823,#F7941D);"></div>
+    <div style="width:min(1200px,94vw); margin:0 auto; padding:56px 0 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="assets/ramhead-white.png" alt="" style="height:52px;">
+          <span style="font-family:'Anton',sans-serif; font-size:26px; text-transform:uppercase; line-height:.9;">RAM<br><span style="font-size:12px; letter-spacing:.2em; color:#F7941D;">AUTOSOUND &amp; SECURITY</span></span>
+        </div>
+        <p style="font-size:15px; color:#9aa1aa; line-height:1.6; margin:18px 0 0; max-width:320px;">12-volt, prints, tints, wraps, signs, decals &amp; much more. Family-run in Palestine, TX since 1994.</p>
+      </div>
+      <div>
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:13px; color:#F7941D; margin-bottom:14px;">Explore</div>
+        <sc-for list="{{ navLinks }}" as="n" hint-placeholder-count="5">
+          <a href="#" onClick="{{ n.onClick }}" style="display:block; padding:6px 0; color:#c7ccd2; font-size:15px;">{{ n.label }}</a>
+        </sc-for>
+      </div>
+      <div>
+        <div style="font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.16em; font-size:13px; color:#F7941D; margin-bottom:14px;">Visit</div>
+        <div style="font-size:15px; color:#c7ccd2; line-height:1.7;">3301 W Oak St<br>Palestine, TX 75801<br><a href="tel:+19037238714" style="color:#fff;">(903) 723-8714</a><br><a href="mailto:support@ramjams.com" style="color:#fff;">support@ramjams.com</a></div>
+        <div style="display:flex; gap:12px; margin-top:16px;">
+          <a href="https://www.instagram.com/ramautosound/" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#101114; background:#fff; padding:8px 14px; border-radius:3px;">Instagram</a>
+          <a href="https://www.facebook.com/RAMJAMS/" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#fff; border:1px solid #3c3f45; padding:8px 14px; border-radius:3px;">Facebook</a>
+          <a href="https://www.tiktok.com/@ramautosound" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#fff; border:1px solid #3c3f45; padding:8px 14px; border-radius:3px;">TikTok</a>
+          <a href="https://www.youtube.com/@ramautosound" target="_blank" rel="noopener" style="font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:13px; color:#fff; border:1px solid #3c3f45; padding:8px 14px; border-radius:3px;">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid #26282d;">
+      <div style="width:min(1200px,94vw); margin:0 auto; padding:18px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-family:'Oswald',sans-serif; letter-spacing:.04em; font-size:12px; color:#6c6f76; text-transform:uppercase;">
+        <span>&copy; 2026 RAM Autosound &amp; Security</span>
+        <span>Mon&ndash;Thu 8&ndash;5 &middot; Fri 8&ndash;4 &middot; Wheelchair accessible</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <sc-if value="{{ lb }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lbClose }}" style="position:fixed; inset:0; z-index:90; background:rgba(10,11,13,.94); display:flex; align-items:center; justify-content:center; padding:40px;">
+      <div style="position:absolute; top:20px; right:24px; color:#fff; font-size:34px; cursor:pointer; font-family:'Oswald',sans-serif;">&times;</div>
+      <div onClick="{{ lbPrev }}" style="position:absolute; left:16px; top:50%; transform:translateY(-50%); color:#fff; font-size:44px; cursor:pointer; padding:12px; user-select:none;">&#8249;</div>
+      <div onClick="{{ lbNext }}" style="position:absolute; right:16px; top:50%; transform:translateY(-50%); color:#fff; font-size:44px; cursor:pointer; padding:12px; user-select:none;">&#8250;</div>
+      <div style="max-width:1000px; width:100%; text-align:center; animation:lbin .25s ease;">
+        <img src="{{ lb.src }}" alt="{{ lb.title }}" style="max-width:100%; max-height:78vh; border-radius:6px; box-shadow:0 30px 80px rgba(0,0,0,.6);">
+        <div style="margin-top:16px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:15px; color:#F7941D;">{{ lb.title }} <span style="color:#7a7f86;">&middot; {{ lb.catLabel }}</span></div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { page:'home', filter:'all', lb:null, submitted:false };
+
+  get photos(){
+    const P=(id,cat,title)=>({id,cat,title,src:'jobs/j'+String(id).padStart(2,'0')+'.jpg'});
+    return [
+      P(60,'wraps','Charger racing stripes'), P(82,'fleet','American flag tailgate wrap'), P(46,'wraps','Custom boat wrap'),
+      P(4,'wraps','Service van graphics'), P(5,'wraps','Sloan Water Supply wrap'), P(14,'wraps','DeWitt fleet wrap'),
+      P(15,'wraps','Hayward service van'), P(16,'wraps','DeWitt box truck'), P(24,'wraps','Custom Carpentry van'),
+      P(25,'wraps','Mr. B\u2019s service van'), P(30,'wraps','Wise Plumbing van'), P(31,'wraps','Wise Plumbing truck'),
+      P(32,'wraps','Wise Plumbing box truck'), P(33,'wraps','Wise Plumbing fleet'), P(42,'wraps','Race trailer wrap'),
+      P(43,'wraps','Bass boat & trailer'), P(57,'wraps','Bronco build'), P(59,'wraps','Charger dual stripes'),
+      P(62,'wraps','Posh Paws mobile grooming'), P(63,'wraps','Mobile grooming trailer'), P(66,'wraps','Field crew truck'),
+      P(73,'wraps','Florida Cracker tailgate'), P(74,'wraps','Carroll\u2019s fleet truck'), P(75,'wraps','Carroll\u2019s pickup'),
+      P(76,'wraps','Carroll\u2019s F-150'), P(77,'wraps','MowMaster truck'), P(78,'wraps','MowMaster trailer'),
+      P(80,'wraps','Quality Cleaners trailer'), P(81,'wraps','Quality Cleaners wrap'), P(83,'wraps','Camo tailgate wrap'),
+      P(11,'tint','SUV window tint'), P(17,'tint','Coupe tint'), P(47,'tint','Escalade tint'),
+      P(49,'tint','\u201965 Mustang tint'), P(50,'tint','Sedan tint'), P(51,'tint','Jeep Wrangler tint'),
+      P(52,'tint','Truck tint'), P(53,'tint','Range Rover tint'),
+      P(54,'audio','LED speaker install'), P(56,'audio','Trunk audio system'), P(84,'audio','In-dash install'),
+      P(3,'signs','Acevedo Building sign'), P(7,'signs','Cooler decals'), P(8,'signs','Business decal'),
+      P(10,'signs','Essential-worker decal'), P(34,'signs','Checks Cashed storefront'), P(37,'signs','Pediatric Associates sign'),
+      P(38,'signs','Channel-letter sign'), P(39,'signs','OB/GYN monument sign'), P(40,'signs','Voltage Vapor banner'),
+      P(58,'signs','Custom logo design'), P(64,'signs','Salon window graphics'), P(65,'signs','Gilead monument sign'),
+      P(67,'signs','L&J Custom Hay sign'), P(68,'signs','Realtor land sign'), P(71,'signs','Mr. D\u2019s Ice sign'),
+      P(72,'signs','The Cactus Bean logo'), P(85,'signs','Engraved wood sign'),
+      P(0,'fleet','Ambulance graphics'), P(1,'fleet','EMT training unit'), P(19,'fleet','Sheriff horse trailer'),
+      P(21,'fleet','Police motor unit'), P(79,'fleet','Police cruiser graphics')
+    ];
+  }
+
+  catLabel(c){ return {wraps:'Wraps & Graphics',tint:'Window Tint',audio:'Car Audio',signs:'Signs & Banners',fleet:'Fleet & Emergency'}[c]||c; }
+
+  goto(page){ this.setState({page, lb:null}); if(typeof window!=='undefined') window.scrollTo(0,0); }
+
+  get filteredPhotos(){
+    const f=this.state.filter;
+    return this.photos.filter(p=> f==='all'||p.cat===f);
+  }
+
+  openLb(globalId){ this.setState({lb:globalId}); }
+  lbShift(dir){
+    const list=this.filteredPhotos;
+    let i=list.findIndex(p=>p.id===this.state.lb);
+    if(i<0) return;
+    i=(i+dir+list.length)%list.length;
+    this.setState({lb:list[i].id});
+  }
+
+  renderVals(){
+    const page=this.state.page;
+    const mk=(label,key)=>({label,onClick:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto(key);}});
+    const navDefs=[['Home','home'],['Services','services'],['Gallery','gallery'],['About','about'],['Contact','contact']];
+    const navLinks=navDefs.map(([label,key])=>{
+      const active=page===key;
+      return { label, onClick:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto(key);},
+        style:`font-family:'Barlow Semi Condensed',sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.06em; font-size:15px; padding:8px 12px; border-radius:3px; color:${active?'#E01823':'#33353a'}; ${active?'background:#F3EFE8;':''}` };
+    });
+
+    const services=[
+      {key:'wraps',name:'Vehicle Wraps',tag:'Full-color vinyl',img:'jobs/j74.jpg',blurb:'Fleet, boat, trailer or full color-change wraps.',
+        long:'Full and partial vehicle wraps, color changes, fleet branding, boats, trailers and motorcycles — designed, printed and installed in-house on premium cast vinyl.',
+        points:['Fleet branding','Color change','Boats & trailers','Design included']},
+      {key:'audio',name:'Car Audio',tag:'12-volt experts',img:'jobs/j56.jpg',blurb:'Head units, speakers, amps, subs & builds.',
+        long:'Our experienced 12-volt technicians install the system of your dreams — touchscreen head units, speakers, amps, subwoofers and clean custom trunk builds that sound as good as they look.',
+        points:['Head units','Amps & subs','Custom builds','Show LED']},
+      {key:'tint',name:'Window Tint',tag:'3M & Wincos film',img:'jobs/j47.jpg',blurb:'Heat-rejecting automotive tint, done fast.',
+        long:'Precision automotive window tint using high-quality 3M and Wincos heat-shield films — knock down heat and glare with clean, bubble-free edges. In and out quickly.',
+        points:['3M film','Heat rejection','Cars & trucks','Legal shades']},
+      {key:'signs',name:'Signs & Banners',tag:'Graphics dept',img:'jobs/j65.jpg',blurb:'Business signs, banners, decals & magnets.',
+        long:'Our graphics department creates signs, banners, monument signs, decals and magnets that make your business stand out. Bring your logo — or let us build one for you from scratch.',
+        points:['Storefront signs','Banners','Decals & magnets','Logo design']},
+      {key:'security',name:'Security & Alarms',tag:'Protect your ride',img:'jobs/j84.jpg',blurb:'Alarms, remote start & keyless entry.',
+        long:'Vehicle security systems, remote start, keyless entry and alarms professionally installed — peace of mind and convenience wired in the right way.',
+        points:['Alarm systems','Remote start','Keyless entry']},
+      {key:'lighting',name:'Lighting',tag:'LED & accent',img:'jobs/j54.jpg',blurb:'Interior, underglow & off-road lighting.',
+        long:'Interior accent lighting, underglow, light bars and off-road lighting — custom LED work that sets your vehicle apart day or night.',
+        points:['Accent LED','Light bars','Underglow']}
+    ].map(s=>({...s, onClick:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto('services');}}));
+
+    const featured=[60,46,82,57,74,49].map(id=>{
+      const p=this.photos.find(x=>x.id===id);
+      return {...p, onOpen:()=>this.openLb(id)};
+    });
+
+    const galleryPhotos=this.filteredPhotos.map(p=>({...p, onOpen:()=>this.openLb(p.id)}));
+
+    const filters=[['all','All'],['wraps','Wraps'],['tint','Window Tint'],['audio','Car Audio'],['signs','Signs & Banners'],['fleet','Fleet & Emergency']]
+      .map(([key,label])=>{
+        const active=this.state.filter===key;
+        return { label, onClick:()=>this.setState({filter:key}),
+          style:`font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:14px; padding:10px 18px; border-radius:3px; cursor:pointer; border:1.5px solid ${active?'#E01823':'#d8d2c6'}; background:${active?'#E01823':'#fff'}; color:${active?'#fff':'#33353a'};` };
+      });
+
+    const reviews=[
+      {text:'Rams is the best! I\u2019ve used them for two vehicle wraps and all of my signs.',who:'Google review'},
+      {text:'The attention to detail and personalized service Robert and his staff bring to signage and audio work are exemplary. I recommend them in the strongest way!',who:'Google review'},
+      {text:'Got the windows tinted on my \u201965 Mustang and they did an excellent job. Always friendly and willing to go above and beyond.',who:'Google review'}
+    ];
+
+    const values=['Family-run & faith-driven since 1994','Everything done in-house, start to finish','Experienced 12-volt technicians','Premium 3M & Wincos tint film','Fleet & institutional experience','Free quotes, no pressure'];
+
+    const contactRows=[
+      {k:'Address',v:'3301 W Oak St, Palestine, TX 75801'},
+      {k:'Phone',v:'(903) 723-8714'},
+      {k:'Email',v:'support@ramjams.com'},
+      {k:'Payment',v:'Discover, debit & check \u00b7 curbside & in-store pickup'}
+    ];
+    const hours=[
+      {d:'Monday',t:'8 AM \u2013 5 PM',color:'#33353a'},
+      {d:'Tuesday',t:'8 AM \u2013 5 PM',color:'#33353a'},
+      {d:'Wednesday',t:'8 AM \u2013 5 PM',color:'#33353a'},
+      {d:'Thursday',t:'8 AM \u2013 5 PM',color:'#33353a'},
+      {d:'Friday',t:'8 AM \u2013 4 PM',color:'#33353a'},
+      {d:'Saturday',t:'Closed',color:'#b0100c'},
+      {d:'Sunday',t:'Closed',color:'#b0100c'}
+    ];
+
+    const insta=[46,60,82,54,57,44,45,74,62,47,49,76,65,63].map(id=>({src:'jobs/j'+String(id).padStart(2,'0')+'.jpg'}));
+    const instaLoop=insta.concat(insta).map((x,i)=>({...x, key:i}));
+
+    const lbPhoto=this.state.lb!=null ? this.photos.find(p=>p.id===this.state.lb) : null;
+    const lb=lbPhoto ? {...lbPhoto, catLabel:this.catLabel(lbPhoto.cat)} : null;
+
+    return {
+      isHome:page==='home', isServices:page==='services', isGallery:page==='gallery', isAbout:page==='about', isContact:page==='contact',
+      navLinks,
+      navLogo:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto('home');},
+      goServices:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto('services');},
+      goGallery:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto('gallery');},
+      goContact:(e)=>{e&&e.preventDefault&&e.preventDefault(); this.goto('contact');},
+      services, featured, galleryPhotos, filters, reviews, values, contactRows, hours, insta, instaLoop,
+      submitted:this.state.submitted, notSubmitted:!this.state.submitted,
+      onSubmit:(e)=>{
+        e&&e.preventDefault&&e.preventDefault();
+        const f=e.target;
+        const name=f.name.value, phone=f.phone.value, vehicle=f.vehicle.value, service=f.service.value, details=f.details.value;
+        const msg=`New quote request from the website:%0AName: ${name}%0APhone: ${phone}%0AVehicle: ${vehicle||'-'}%0AService: ${service}%0ADetails: ${details||'-'}`;
+        const waNumber='19037238714'; // TODO: confirmar numero WhatsApp del negocio
+        if(typeof window!=='undefined') window.open(`https://wa.me/${waNumber}?text=${msg}`,'_blank');
+        this.setState({submitted:true});
+        if(typeof window!=='undefined') window.scrollTo(0,0);
+      },
+      lb,
+      lbClose:()=>this.setState({lb:null}),
+      lbNext:(e)=>{e&&e.stopPropagation&&e.stopPropagation(); this.lbShift(1);},
+      lbPrev:(e)=>{e&&e.stopPropagation&&e.stopPropagation(); this.lbShift(-1);}
+    };
+  }
+}
+</script>
+</body>
+</html>
