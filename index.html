@@ -71,6 +71,22 @@
   @media (max-width:520px){
     .form-row{ grid-template-columns:1fr !important; }
   }
+
+  /* ============ FAQ ACCORDION ============ */
+  .faq-item{ border:1px solid #ece7dd; border-radius:8px; background:#F3EFE8; overflow:hidden; }
+  .faq-item summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 22px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; font-size:17px; color:#101114;
+  }
+  .faq-item summary::marker{ content:''; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::after{
+    content:'+'; flex-shrink:0; width:28px; height:28px; border-radius:50%; background:#F7941D; color:#101114;
+    display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; line-height:1;
+    transition:transform .25s ease, background .25s ease, color .25s ease;
+  }
+  .faq-item[open] summary::after{ transform:rotate(45deg); background:#E01823; color:#fff; }
+  .faq-item .faq-a{ padding:0 22px 20px; font-size:16px; line-height:1.6; color:#40434a; }
 </style>
 </helmet>
 <div style="min-height:100vh; display:flex; flex-direction:column;">
@@ -403,6 +419,66 @@
                 <button type="submit" style="width:100%; margin-top:20px; font-family:'Barlow Semi Condensed',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-size:17px; color:#fff; background:#E01823; border:0; padding:16px; border-radius:5px; cursor:pointer;">Send my request</button>
               </form>
             </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="background:#fff; border-top:1px solid #e5e0d6;">
+        <div style="width:min(900px,94vw); margin:0 auto; padding:64px 0 80px;">
+          <div style="text-align:center; margin-bottom:36px;">
+            <div style="font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.28em; text-transform:uppercase; font-size:13px; color:#E01823;">Before you call</div>
+            <h2 style="font-family:'Anton',sans-serif; font-size:clamp(30px,4.2vw,50px); line-height:1; margin:10px 0 0; text-transform:uppercase;">Frequently asked questions</h2>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <details class="faq-item">
+              <summary>What are your hours?</summary>
+              <div class="faq-a">We&rsquo;re open Monday&ndash;Thursday 8am&ndash;5pm and Friday 8am&ndash;4pm. Closed Saturday and Sunday.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Do I need an appointment, or can I just walk in?</summary>
+              <div class="faq-a">Walk-ins are welcome for quotes and simple jobs, but we recommend calling or texting ahead for wraps, tint, and audio installs so we can block out the right amount of shop time for your vehicle.</div>
+            </details>
+            <details class="faq-item">
+              <summary>How long does a vehicle wrap or tint job take?</summary>
+              <div class="faq-a">Window tint is usually same-day (1&ndash;3 hours depending on the vehicle). Full or partial wraps typically run 1&ndash;5 days depending on size and design complexity &mdash; we&rsquo;ll give you an exact timeline with your quote.</div>
+            </details>
+            <details class="faq-item">
+              <summary>How much does car audio installation cost?</summary>
+              <div class="faq-a">It depends on the equipment and vehicle &mdash; a basic speaker swap runs far less than a full system with subs, amps, and sound deadening. Send us your vehicle and what you have in mind through the quote form and we&rsquo;ll give you a firm price.</div>
+            </details>
+            <details class="faq-item">
+              <summary>What kind of window tint do you use, and is it legal in Texas?</summary>
+              <div class="faq-a">We install premium 3M and Wincos film in shades that meet Texas window tint law. We&rsquo;ll help you pick a legal, long-lasting option for your windshield, front, and rear windows.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Do you install security systems and remote start?</summary>
+              <div class="faq-a">Yes &mdash; alarms, remote start, backup cameras, and GPS tracking, installed in-house by our own technicians, not subcontracted out.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Can you design and install signs or vehicle graphics for my business?</summary>
+              <div class="faq-a">Yes, from banners and storefront signs to full commercial fleet wraps &mdash; we handle design and installation start to finish.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Do you work with fire departments, police, schools, or city fleets?</summary>
+              <div class="faq-a">Yes &mdash; we regularly do reflective ambulance and cruiser graphics, unit numbering, decals, and full fleet wraps spec&rsquo;d to institutional requirements. Contact us to discuss your fleet.</div>
+            </details>
+            <details class="faq-item">
+              <summary>What forms of payment do you accept?</summary>
+              <div class="faq-a">We accept cash, all major credit/debit cards, and checks. Ask us about financing options for larger jobs like full wraps or audio systems.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Do you offer a warranty on your work?</summary>
+              <div class="faq-a">Yes, our installs are backed by a workmanship warranty, and we only use materials from manufacturers with their own product warranties (like 3M and Wincos film). Ask us for specifics on your job.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Can I get a quote without bringing my vehicle in?</summary>
+              <div class="faq-a">Yes &mdash; use the quote form below or call/text us with your vehicle&rsquo;s year, make, and model plus what you&rsquo;re after, and we&rsquo;ll get you an estimate. Some jobs need an in-person look for a final price.</div>
+            </details>
+            <details class="faq-item">
+              <summary>Where are you located?</summary>
+              <div class="faq-a">3301 W Oak St, Palestine, TX 75801. See the map on this page for directions.</div>
+            </details>
           </div>
         </div>
       </div>
